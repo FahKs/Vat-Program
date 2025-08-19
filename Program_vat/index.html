@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ฟอร์มคำนวณราคาวัสดุ</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header text-center">
+                <h2 class="mb-0">
+                    <i class="fas fa-calculator me-2"></i>
+                    ระบบคำนวณราคาวัสดุพลาสวูด Grade B
+                </h2>
+                <p class="mb-0 mt-2">กรอกขนาดเพื่อคำนวณราคาวัสดุอัตโนมัติ</p>
+            </div>
+            <div class="card-body p-4">
+                <form id="materialForm">
+                    <div class="dropdown mb-3">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span id="selectedLayerText">เลือกระดับชั้นของป้าย</span>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <li><a class="dropdown-item" href="#" data-thickness="2" data-layer="1">ป้ายพลาสวูด 1 ชั้น (2mm)</a></li>
+                            <li><a class="dropdown-item" href="#" data-thickness="3" data-layer="2">ป้ายพลาสวูด 2 ชั้น (3mm)</a></li>
+                        </ul>
+                        <input type="hidden" id="plasticwoodThickness" value="2">
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="width" class="form-label fw-bold">กว้าง (ซม.)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="width" placeholder="กรอกความกว้าง" step="0.01" min="0" required value="0"> <span class="input-group-text">ซม.</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="length" class="form-label fw-bold">ยาว (ซม.)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="length" placeholder="กรอกความยาว" step="0.01" min="0" required value="0"> <span class="input-group-text">ซม.</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-calculator me-2"></i>
+                            คำนวณราคา
+                        </button>
+                    </div>
+                </form>
+
+                <div id="resultCard" class="result-card mt-5 p-4 border rounded" style="display: none;"> <h4 class="text-center mb-4">
+                        <i class="fas fa-chart-line me-2"></i>
+                        ผลการคำนวณ
+                    </h4>
+                    
+                    <div class="row"> <div class="col-md-6"> <div class="calculation-details">
+                                <h6 class="fw-bold mb-3">ข้อมูลการคำนวณ:</h6>
+                                <p class="mb-2"><strong>ความหนาป้าย:</strong> <span id="resultThickness">-</span> มม.</p>
+                                <p class="mb-2"><strong>ความกว้าง (ซม.):</strong> <span id="resultWidthCm">-</span> ซม.</p> 
+                                <p class="mb-2"><strong>ความยาว (ซม.):</strong> <span id="resultLengthCm">-</span> ซม.</p> 
+                                <p class="mb-2"><strong>ความกว้าง (เมตร):</strong> <span id="resultWidthM">-</span> ม.</p> 
+                                <p class="mb-2"><strong>ความยาว (เมตร):</strong> <span id="resultLengthM">-</span> ม.</p> 
+                                <p class="mb-2" style="display: none;"><strong>พื้นที่ (ตร.ซม.):</strong> <span id="resultAreaCm">-</span> ตร.ซม.</p>
+                                <p class="mb-2" style="display: none;"><strong>พื้นที่ (ตร.ม.):</strong> <span id="resultAreaM">-</span> ตร.ม.</p>
+                                <p class="mb-2"><strong>ต้นทุนแผ่น:</strong> <span id="resultSheetCost">-</span> บาท</p>
+                                <p class="mb-2"><strong>ค่าสี:</strong> <span id="resultColorCost">-</span> บาท</p>
+                                <p class="mb-0"><strong>ค่าขนส่ง:</strong> <span id="resultShippingCost">-</span> บาท</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6"> <div class="calculation-details">
+                                <h6 class="fw-bold mb-3">ราคาสุดท้าย:</h6>
+                                <p class="mb-2"><strong>ราคาก่อน VAT:</strong> <span id="resultPriceBeforeVat">-</span> บาท</p>
+                                <p class="mb-2"><strong>VAT 7%:</strong> <span id="resultVatAmount">-</span> บาท</p>
+                                <div class="text-center mt-3">
+                                    <div class="price-highlight p-3 bg-success text-white rounded">
+                                        <h4>ราคารวม VAT: <span id="resultTotal">-</span> บาท</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
